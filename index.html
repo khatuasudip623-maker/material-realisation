@@ -517,8 +517,71 @@
     </ol>
 </div>
     </div>
+<!-- নতুন: Class 7 Geography আলাদা মক টেস্ট স্ক্রিন -->
+    <div id="screen-geo7-mocktest" class="screen">
+        <div class="top-header" style="margin:-16px -16px 16px -16px;">
+            <button class="back-btn" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i></button>
+            <div class="header-title"><i class="fa-solid fa-earth-asia"></i> Class 7 Geography Mock Test</div>
+            <div style="width:36px;"></div>
+        </div>
 
-    <!-- ৪. AI Doubt Solver -->
+        <div class="glass-card">
+            <h3 style="color:#fbbf24; margin-bottom:6px;">
+                📝 অধ্যায় ১: পৃথিবীর পরিক্রমণ (MCQ কুইজ)
+            </h3>
+            <p style="font-size:13px; color:#cbd5e1; margin-bottom:14px;">
+                পড়ার সাথে নয়, এখানে আলাদা করে পরীক্ষা দাও। সঠিক উত্তর বেছে নিয়ে <b>Submit Quiz</b>-এ ক্লিক করো।
+            </p>
+
+            <div id="geo7-quiz-container">
+                <div style="margin-bottom:14px; background:rgba(15,23,42,0.6); padding:12px; border-radius:12px;">
+                    <p style="margin-bottom:8px;"><strong>1. পৃথিবী নিজের অক্ষের চারদিকে একবার ঘুরতে কত সময় নেয়?</strong></p>
+                    <label><input type="radio" name="gq1" value="a" style="width:auto;"> ১২ ঘণ্টা</label>
+                    <label><input type="radio" name="gq1" value="b" style="width:auto;"> ২৪ ঘণ্টা</label>
+                    <label><input type="radio" name="gq1" value="c" style="width:auto;"> ৩৬৫ দিন</label>
+                </div>
+
+                <div style="margin-bottom:14px; background:rgba(15,23,42,0.6); padding:12px; border-radius:12px;">
+                    <p style="margin-bottom:8px;"><strong>2. পৃথিবীর বার্ষিক গতির (পরিক্রমণ গতির) ফলে কী ঘটে?</strong></p>
+                    <label><input type="radio" name="gq2" value="a" style="width:auto;"> দিন-রাত্রি হয়</label>
+                    <label><input type="radio" name="gq2" value="b" style="width:auto;"> ঋতু পরিবর্তন হয়</label>
+                    <label><input type="radio" name="gq2" value="c" style="width:auto;"> জোয়ার-ভাটা হয়</label>
+                </div>
+
+                <div style="margin-bottom:14px; background:rgba(15,23,42,0.6); padding:12px; border-radius:12px;">
+                    <p style="margin-bottom:8px;"><strong>3. সূর্য ও পৃথিবীর মধ্যে দূরত্ব সবচেয়ে বেশি হয় কোন তারিখে (অপসূর অবস্থান)?</strong></p>
+                    <label><input type="radio" name="gq3" value="a" style="width:auto;"> ৩ জানুয়ারি</label>
+                    <label><input type="radio" name="gq3" value="b" style="width:auto;"> ২১ জুন</label>
+                    <label><input type="radio" name="gq3" value="c" style="width:auto;"> ৪ জুলাই</label>
+                </div>
+
+                <div style="margin-bottom:14px; background:rgba(15,23,42,0.6); padding:12px; border-radius:12px;">
+                    <p style="margin-bottom:8px;"><strong>4. উত্তর গোলার্ধে সবচেয়ে বড় দিন কবে হয়?</strong></p>
+                    <label><input type="radio" name="gq4" value="a" style="width:auto;"> ২১ মার্চ</label>
+                    <label><input type="radio" name="gq4" value="b" style="width:auto;"> ২১ জুন</label>
+                    <label><input type="radio" name="gq4" value="c" style="width:auto;"> ২২ ডিসেম্বর</label>
+                </div>
+
+                <div style="margin-bottom:14px; background:rgba(15,23,42,0.6); padding:12px; border-radius:12px;">
+                    <p style="margin-bottom:8px;"><strong>5. অধিবর্ষ (Leap Year) কত বছর অন্তর হয়?</strong></p>
+                    <label><input type="radio" name="gq5" value="a" style="width:auto;"> ২ বছর</label>
+                    <label><input type="radio" name="gq5" value="b" style="width:auto;"> ৪ বছর</label>
+                    <label><input type="radio" name="gq5" value="c" style="width:auto;"> ৫ বছর</label>
+                </div>
+            </div>
+
+            <button class="btn-gold" onclick="submitGeo7Quiz()">
+                <i class="fa-solid fa-check-double"></i> Submit Quiz (উত্তর জমা দাও)
+            </button>
+
+            <div id="geo7-quiz-result" style="display:none; margin-top:14px; padding:12px; border-radius:12px; background:rgba(16,185,129,0.2); border:1px solid #34d399; text-align:center;">
+                <h4 id="geo7-score-text" style="color:#34d399; margin:0;"></h4>
+            </div>
+        </div>
+    </div>
+   
+
+ <!-- ৪. AI Doubt Solver -->
     <div id="screen-ai" class="screen">
         <div class="top-header" style="margin:-16px -16px 16px -16px;">
             <button class="back-btn" onclick="goBack()"><i class="fa-solid fa-arrow-left"></i></button>
@@ -872,6 +935,27 @@ if (currentClass === 'Class 7' && sectionName === 'Mathematics (গণিত)') 
         goScreen('screen-class-detail');
         return;
     }
+
+if (currentClass === 'Class 7' && sectionName === 'ভূগোল (Geography)') {
+            document.getElementById('detail-content-box').innerHTML = `
+                <div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 16px; margin: 12px 0; color: #f1f5f9;">
+                    <h3 style="color: #fbbf24; margin-top: 0; margin-bottom: 6px;">
+                        🌍 অধ্যায় ১: পৃথিবীর পরিক্রমণ
+                    </h3>
+                    <p style="font-size: 13.5px; color: #cbd5e1; margin-top: 0; margin-bottom: 12px;">
+                        সপ্তম শ্রেণির ভূগোল প্রথম অধ্যায়ের গুরুত্বপূর্ণ নোটস, PDF এবং আলাদা মক টেস্ট।
+                    </p>
+                    <a href="https://drive.google.com/file/d/17jBTP3xGfOlaA3ubUWKeYc9GGOIu9a9v/view?usp=sharing" target="_blank" style="display: block; text-align: center; background: #2563eb; color: #ffffff; text-decoration: none; padding: 12px; border-radius: 10px; font-weight: bold; margin-bottom: 10px;">
+                        <i class="fa-solid fa-file-pdf"></i> PDF নোটস দেখুন / ডাউনলোড করুন
+                    </a>
+                    <button class="btn-gold" style="margin-top:0; background: linear-gradient(135deg, #10b981, #059669); color:#fff;" onclick="goScreen('screen-geo7-mocktest')">
+                        <i class="fa-solid fa-stopwatch"></i> আলাদা Mock Test দিন (পৃথিবীর পরিক্রমণ)
+                    </button>
+                </div>
+            `;
+            goScreen('screen-class-detail');
+            return;
+        }
         document.getElementById('detail-content-box').innerHTML = `
             <h3 style="color:#fbbf24; margin-bottom:8px;">${currentClass}: ${sectionName}</h3>
             <p style="font-size:13.5px; color:#cbd5e1; margin-bottom:14px;">
@@ -1190,6 +1274,23 @@ async function handleImageScan(event) {
         }
     };
     reader.readAsDataURL(file);
+}
+function submitGeo7Quiz() {
+    const answers = { gq1: 'b', gq2: 'b', gq3: 'c', gq4: 'b', gq5: 'b' };
+    let score = 0;
+    const total = 5;
+
+    for (let key in answers) {
+        const selected = document.querySelector(`input[name="${key}"]:checked`);
+        if (selected && selected.value === answers[key]) {
+            score++;
+        }
+    }
+
+    const resBox = document.getElementById('geo7-quiz-result');
+    const scoreText = document.getElementById('geo7-score-text');
+    resBox.style.display = 'block';
+    scoreText.innerHTML = `🎉 তোমার স্কোর: ${score} / ${total}`;
 }
 </script>
 
